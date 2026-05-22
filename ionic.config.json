@@ -1,0 +1,7 @@
+{
+  "name": "snake-game",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
