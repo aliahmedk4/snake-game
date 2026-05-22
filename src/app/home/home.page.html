@@ -1,20 +1,73 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<!-- game.page.html -->
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Snake Game</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content fullscreen class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="top-bar">
+
+    <div class="score-box">
+      <div class="label">BEST</div>
+      <div class="value">{{bestScore}}</div>
+    </div>
+
+    <div class="score-box">
+      <div class="label">SCORE</div>
+      <div class="value">{{score}}</div>
+    </div>
+
   </div>
+
+  <div class="game-wrapper">
+<div #gameArea>
+
+  <canvas
+    #gameCanvas
+    width="400"
+    height="400">
+  </canvas>
+ </div>
+
+  </div>
+
+  <div class="controls">
+
+    <ion-button
+      shape="round"
+      color="success"
+      (click)="setDirection('UP')">
+      ↑
+    </ion-button>
+
+    <div class="middle-row">
+
+      <ion-button
+        shape="round"
+        color="success"
+        (click)="setDirection('LEFT')">
+        ←
+      </ion-button>
+
+      <ion-button
+        shape="round"
+        color="success"
+        (click)="setDirection('RIGHT')">
+        →
+      </ion-button>
+
+    </div>
+
+    <ion-button
+      shape="round"
+      color="success"
+      (click)="setDirection('DOWN')">
+      ↓
+    </ion-button>
+
+  </div>
+
 </ion-content>
